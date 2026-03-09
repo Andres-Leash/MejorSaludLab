@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class='row'>
+    <!-- Carrusel de imagenes-->
+    <div class='col-md-12 mb-2'>
+
+        <div id="CarruselInicio" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#CarruselInicio" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Frontis"></button>
+                <button type="button" data-bs-target="#CarruselInicio" data-bs-slide-to="1"
+                    aria-label="Interior"></button>
+                <button type="button" data-bs-target="#CarruselInicio" data-bs-slide-to="2"
+                    aria-label="Trabajadores"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{% static 'LabWeb/img/c1.jpg' %}" class="carousel-image d-block w-100" alt="Frontis">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Laboratorio Clínico Mejor Salud Lab</h5>
+                        <p>Comprometidos con el cuidado de tu salud mediante exámenes confiables y atención de calidad.
+                        </p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'LabWeb/img/c2.jpg' %}" class="carousel-image d-block w-100" alt="Laboratorio">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Instalaciones Modernas y Equipamiento Especializado</h5>
+                        <p>Contamos con instalaciones adecuadas y equipamiento moderno para garantizar resultados
+                            confiables.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'LabWeb/img/c3.jpeg' %}" class="carousel-image d-block w-100"
+                        alt="Profesionales">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Profesionales Comprometidos con tu Salud</h5>
+                        <p>Nuestro personal está capacitado para brindarte una atención segura, responsable y de
+                            calidad.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#CarruselInicio" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#CarruselInicio" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </div>
+    <!-- Fin Carrusel-->
+
+    <!--Titulo-->
+    <div class='col-md-12 mb-2 text-center'>
+        <h1 id="titulo_mejor_salud">Bienvenido a Mejor Salud Lab</h1>
+    </div>
+    <!--Fin Titulo-->
+
+    <!--Horario de atencion-->
+    <div class='col-md-12 mb-2'>
+        <h2>Horario de atencion</h2>
+        <p>Lunes a Viernes: 9:00 a 17:00 hs</p>
+        <p>Sabado: 9:00 a 12:00 hs</p>
+    </div>
+    <!--Fin Horario de atencion-->
+
+    <!--Tarjetas Convenios-->
+    <div class='col-md-12 mb-2 text-center'>
+        <h2>Nuestros convenios</h2>
+    </div>
+    <div class='col-md-12 mb-2'>
+
+        <div class="card-group">
+            <div class="card">
+                <img src="{% static 'LabWeb/img/TI1.png' %}" class="card-inicio card-img-top" alt="FONASA">
+                <div class="card-body">
+                    <h5 class="card-title">Fonasa</h5>
+                </div>
+            </div>
+            <div class="card">
+                <img src="{% static 'LabWeb/img/TI2.png' %}" class="card-inicio card-img-top" alt="ISAPRES">
+                <div class="card-body">
+                    <h5 class="card-title">Isapre</h5>
+                </div>
+            </div>
+            <div class="card">
+                <img src="{% static 'LabWeb/img/TI3.png' %}" class="card-inicio card-img-top" alt="CAPREDENA">
+                <div class="card-body">
+                    <h5 class="card-title">Capredena</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Fin Tarjetas Convenios-->
+
+    <!--Servicios-->
+    <div class='col-md-12 mb-2'>
+        <section class="container mt-3 text-center">
+            <p>Explora <a href="{% url 'servicios' %}">nuestros servicios</a> y conoce más sobre nosotros.</p>
+        </section>
+    </div>
+    <!--Fin Servicios-->
+</div>
+{% endblock %}

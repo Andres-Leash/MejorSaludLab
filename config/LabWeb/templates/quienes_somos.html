@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class='row'>
+    <!-- Card Quienes somos-->
+    <div class='col-md-12 mb-2'>
+
+        <div class="card mb-3">
+            <img src="{% static 'LabWeb/img/TQS1.png' %}" class="card-inicio card-img-top" alt="Quienes Somos">
+            <div class="card-body">
+                <h5 class="card-title">Quienes Somos</h5>
+                <p class="card-text">Laboratorio Clínico Mejor Salud Lab es un centro dedicado a brindar
+                    exámenes
+                    clínicos con altos estándares de calidad,
+                    combinando profesionalismo, tecnología moderna y atención personalizada para cuidar de tu
+                    salud.</p>
+                <p class="card-text"><small class="text-body-secondary">En funcionamiento desde 2020</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Card Quienes somos-->
+
+    <!-- Nuestro equipo titulo y cards-->
+    <div class='col-md-12 mb-2 text-center'>
+        <h3>Nuestro equipo</h3>
+    </div>
+    <div class='parrafo-web col-md-12 mb-2 text-center'>
+        <p>Nuestro equipo está conformado por un grupo multidisciplinario de profesionales comprometidos con la calidad
+            y el bienestar de nuestros pacientes. Contamos con 10 Tecnólogos Médicos especializados en distintas áreas
+            del laboratorio clínico, 10 Técnicos en Enfermería de Nivel Superior (TENS) que apoyan en la atención y toma
+            de muestras, y 3 médicos que supervisan y garantizan la rigurosidad clínica de los procesos diagnósticos.
+            Además, un equipo de 15 profesionales administrativos se encarga de brindar una atención eficiente, cercana
+            y organizada, asegurando una experiencia oportuna y confiable para cada paciente que confía en nuestros
+            servicios.</p>
+    </div>
+
+
+    <div class='col-md-12 mb-2'>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <div class="card h-100">
+                    <div class="img-equipo">
+                        <img src="{% static 'LabWeb/img/TNE1.png' %}" class="card-img-top" alt="Director General">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Dr. Alejandro Vargas</h5>
+                        <h6 class="card-subtitle mb-2 text-body-secondary">Director General</h6>
+                        <p class="card-text">Con mas de 20 años de experiencia, el Dr. Alejandro Vargas lidera con un
+                            enfoque humano y de excelencia médica, supervisando la calidad asistencial y los protocolos
+                            de salud del Laboratorio</p>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-body-secondary">ale.vargas@mejorsaludlab.com</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="img-equipo">
+                        <img src="{% static 'LabWeb/img/TNE3.png' %}" class="card-img-top"
+                            alt="Jefa de Laboratorio Clínico">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Tec. Med. Valentina Soto</h5>
+                        <h6 class="card-subtitle mb-2 text-body-secondary">Jefa de Laboratorio Clínico</h6>
+                        <p class="card-text">Especialista en Patología clínica, la Tec. Med. Soto garantiza la presición
+                            y fiabilidad de todos sus exámenes médicos, gestionando tecnología de punta y rigurosos
+                            controles de calidad. </p>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-body-secondary">v.soto@mejorsaludlab.com</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="img-equipo">
+                        <img src="{% static 'LabWeb/img/TNE2.png' %}" class="card-img-top" alt="Gerente Administrativa">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Gabriela Muñoz</h5>
+                        <h6 class="card-subtitle mb-2 text-body-secondary">Gerente Administrativa</h6>
+                        <p class="card-text">Ingeniera Comercial con maestría en Gestión de Salud, Gabriela orquesta el
+                            crecimiento estratégico y la eficiencia operativa, asegurando una experiencia óptima para
+                            pacientes y colaboradores.</p>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-body-secondary">g.muñoz@mejorsaludlab.com</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Nuestro equipo-->
+</div>
+{% endblock %}

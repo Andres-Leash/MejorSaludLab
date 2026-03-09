@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class='row'>
+    <!-- Titulo -->
+    <div class='col-md-12 mb-2 text-center'>
+        <h1> Nuestros Servicios</h1>
+    </div>
+    <!-- Fin Titulo -->
+
+    <!-- Tarjetas de Tipos de examenes -->
+    <div class='col-md-12 mb-2'>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{% static 'LabWeb/img/TS1.png' %}" class="card-img-top" alt="Biologia molecular">
+                    <div class="card-body">
+                        <h5 class="card-title">Biologia Molecular</h5>
+                        <p class="card-text">División de vanguardia centrada en la detección y amplificación de ácidos
+                            nucleicos (ADN/ARN). Permite un diagnóstico etiológico con máxima especificidad y
+                            sensibilidad, superando las limitaciones del cultivo tradicional.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{% static 'LabWeb/img/TS2.png' %}" class="card-img-top" alt="Quimica Clínica">
+                    <div class="card-body">
+                        <h5 class="card-title">Quimica Clínica</h5>
+                        <p class="card-text">Unidad de alta complejidad dedicada al análisis cuantitativo de analitos en
+                            fluidos biológicos (suero, plasma, orina y líquidos estériles). Utiliza principios de
+                            espectrofotometría y química seca para evaluar la homeostasis metabólica del paciente.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{% static 'LabWeb/img/TS3.png' %}" class="card-img-top" alt="Hematología">
+                    <div class="card-body">
+                        <h5 class="card-title">Hematología</h5>
+                        <p class="card-text">Departamento especializado en el estudio morfológico y funcional de los
+                            elementos figurados de la sangre. Se enfoca en la citometría hemática y la cascada de la
+                            hemostasia para identificar trastornos hematológicos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{% static 'LabWeb/img/TS4.png' %}" class="card-img-top" alt="Microbiología">
+                    <div class="card-body">
+                        <h5 class="card-title">Microbiología</h5>
+                        <p class="card-text">Sección crítica para el aislamiento, identificación fenotípica y
+                            caracterización de agentes patógenos. El objetivo principal es determinar la susceptibilidad
+                            antimicrobiana para guiar la terapia dirigida.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{% static 'LabWeb/img/TS5.png' %}" class="card-img-top" alt="Uroanálisis">
+                    <div class="card-body">
+                        <h5 class="card-title">Uroanálisis</h5>
+                        <p class="card-text">Análisis integral de la orina mediante la integración de la fisicoquímica
+                            (tiras reactivas) y la microscopía de sedimento. Es una herramienta fundamental para el
+                            tamizaje de patologías renales y sistémicas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{% static 'LabWeb/img/TS6.png' %}" class="card-img-top" alt="Hormonas e Inmunoensayo">
+                    <div class="card-body">
+                        <h5 class="card-title">Hormonas e Inmunoensayo</h5>
+                        <p class="card-text">Unidad de alta sensibilidad dedicada a la cuantificación de biomarcadores,
+                            hormonas y fármacos presentes en concentraciones traza. Utiliza la especificidad de la
+                            reacción antígeno-anticuerpo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin tarjetas de Tipos de examenes -->
+</div>
+{% endblock %}
