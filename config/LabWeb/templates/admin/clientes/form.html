@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center">
+        <h3> Registro Clientes </h3>
+    </div>
+    <div class="col-12">
+        <form method="post">
+            {% csrf_token %}
+            {% if texto_confirmacion %}
+                <div class="alert alert-danger" role="alert">
+                    {{ texto_confirmacion }}
+                </div>
+                <button class='btn btn-danger' type="submit">Eliminar</button>
+            {% endif %}            
+        </form>
+    </div>
+</div>
+{% endblock content %}

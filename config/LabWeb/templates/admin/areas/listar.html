@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h3>Listado de Areas</h3>
+    </div>
+    <div class="col-12">
+        <a href="{% url 'crear_area' %}" class="btn btn-success mb-3">
+            + Nueva Area
+        </a>
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for area in areas %}
+                <tr>
+                    <td>{{ area.nombre }}</td>
+                    <td>{{ area.descripcion }}</td>
+                    <td>
+                        <a href="{% url 'editar_area' area.id %}"
+                            class="btn btn-warning btn-sm m-1 align-items-center">Editar</a>
+                        <a href="{% url 'eliminar_area' area.id %}"
+                            class="btn btn-danger btn-sm m-1 align-items-center">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">No hay areas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock content %}

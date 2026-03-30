@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mt-3">
+        <h3>Mi Carrito</h3>
+    </div>
+</div>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+
+        {% if examenes %}
+        <form method="post" action="{% url 'confirmar_solicitud' %}">
+            {% csrf_token %}
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Examen</th>
+                                <th>Área</th>
+                                <th>Precio</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for examen in examenes %}
+                            <tr>
+                                <td>{{ examen.nombre }}</td>
+                                <td>{{ examen.area.nombre }}</td>
+                                <td>$ {{ examen.precio }}</td>
+                                <td>
+                                    <a href="{% url 'eliminar_del_carrito' examen.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <hr>
+
+                    <!-- DATOS DEL SOLICITANTE -->
+                    <div class="mb-3">
+                        <label class="form-label">Nombre solicitante</label>
+                        <input type="text" name="nombre_solicitante" 
+                                class="form-control"  
+                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">RUT solicitante</label>
+                        <input type="text" name="rut_solicitante" 
+                                class="form-control"
+                                required>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <h5>Total:</h5>
+                        <h5>$ {{ total }}</h5>
+                    </div>
+
+                </div>
+
+                <div class="card-footer text-center">
+                    <button type="submit" class="btn btn-success">
+                        Confirmar compra
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        {% else %}
+        <div class="alert alert-info text-center">
+            Tu carrito está vacío
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock content %}

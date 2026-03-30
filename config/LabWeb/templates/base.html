@@ -14,32 +14,101 @@
 <body>
   <header>
     <!-- Barra de navegación -->
-      <nav class="navbar navbar-expand-lg bg-body-secondary">
-        <div class="container-fluid pt-2 pb-2">
-          <a class="navbar-brand" href="#">
-            <img src="{% static 'LabWeb/img/logo.png' %}" alt="Logo" width="30" height="24"
-              class="d-inline-block align-text-top">
-          </a>
-          <a class="navbar-brand" href="{% url 'inicio' %}">Mejor Salud Lab</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-            <div class="navbar-nav">
-              <a class="nav-link active" aria-current="page" href="{% url 'inicio' %}">Inicio</a>
-              <a class="nav-link" href="{% url 'quienes_somos' %}">Quienes Somos</a>
+    <nav class="navbar navbar-expand-lg bg-body-secondary">
+      <div class="container-fluid pt-2 pb-2">
+        <a class="navbar-brand" href="#">
+          <img src="{% static 'LabWeb/img/logo.png' %}" alt="Logo" width="30" height="24"
+            class="d-inline-block align-text-top">
+        </a>
+        <a class="navbar-brand" href="{% url 'inicio_publico' %}">Mejor Salud Lab</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+          aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+          <ul class="navbar-nav w-100">
+
+            {% if user.is_authenticated %}
+
+            {% if user.nav_admin %}
+            <!-- Admin -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'listar_examenes_admin' %}">Exámenes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'listar_clientes' %}">Usuarios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'listar_areas' %}">Áreas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'listar_empleados' %}">Empleados</a>
+            </li>
+            {% else %}
+            <!-- Cliente -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'inicio_registrados' %}">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'listar_examenes' %}">Exámenes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'mis_datos' %}">Mis Datos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'mis_solicitudes' %}">Mis Solicitudes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'ver_carrito' %}">Carrito</a>
+            </li>
+            {% endif %}
+
+            <li class="nav-item ms-auto">
+              <a class="nav-link" href="{% url 'logout' %}">Cerrar Sesión</a>
+            </li>
+
+            {% else %}
+
+            <!-- Público -->
+            <li class="nav-item">
+              <a class="nav-link active" href="{% url 'inicio_publico' %}">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'quienes_somos' %}">Quiénes Somos</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="{% url 'servicios' %}">Servicios</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="{% url 'contacto' %}">Contacto</a>
-            </div>
-          </div>
+            </li>
+            <li class="nav-item ms-auto">
+              <a class="nav-link" href="{% url 'login' %}">Iniciar Sesión</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'registro_cliente' %}">Registrarse</a>
+            </li>
+
+            {% endif %}
+
+          </ul>
         </div>
-      </nav>
+      </div>
+    </nav>
     <!-- Fin Barra de navegación -->
   </header>
 
   <main>
     <div class="container mt-3 mb-3">
+      
+      {% if messages %}
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+      {% endfor %}
+      {% endif %}
 
       {% block content %}
 
